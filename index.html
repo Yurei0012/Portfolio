@@ -115,19 +115,82 @@
             <section id="portfolio">
                 <div class="portfolio-container">
                     <h1>MY PORTFOLIO</h1>
-                    <p>Quiz 1</p>
-                    <div class="portfolio-images">
-                        <div class="portfolio-left">
-                            <img src="images/front-quiz1.png">
-                        </div>
-                        <div class="portfolio-right">
-                            <img src="images/back-quiz1.png">
-                        </div>
-                        <div class="portfolio-down">
-                            <img src="images/test.png">
-                        </div>
+                    <div class="portfolio-grid">
+                    <figure class="card">
+                        <button type="button" class="card-preview" aria-label="View Quiz 1 (Front)">
+                            <img src="images/front-quiz1.png" alt="Quiz 1 (Front)" loading="lazy">
+                            <span>Click to view</span>
+                        </button>
+                        <figcaption>Quiz 1 (Front)</figcaption>
+                        <a class="download-button" href="images/front-quiz1.png" download>Download</a>
+                    </figure>
+                    <figure class="card">
+                        <button type="button" class="card-preview" aria-label="View Quiz 1 (Back)">
+                            <img src="images/back-quiz1.png" alt="Quiz 1 (Back)" loading="lazy">
+                            <span>Click to view</span>
+                        </button>
+                        <figcaption>Quiz 1 (Back)</figcaption>
+                        <a class="download-button" href="images/back-quiz1.png" download>Download</a>
+                    </figure>
+                    <figure class="card">
+                        <button type="button" class="card-preview" aria-label="View Quiz 2">
+                            <img src="images/quiz2.png" alt="Quiz 2" loading="lazy">
+                            <span>Click to view</span>
+                        </button>
+                        <figcaption>Quiz 2</figcaption>
+                        <a class="download-button" href="images/quiz2.png" download>Download</a>
+                    </figure>
+                    <figure class="card">
+                        <button type="button" class="card-preview" aria-label="View Quiz 3">
+                            <img src="images/quiz3.png" alt="Quiz 3" loading="lazy">
+                            <span>Click to view</span>
+                        </button>
+                        <figcaption>Quiz 3</figcaption>
+                        <a class="download-button" href="images/quiz3.png" download>Download</a>
+                    </figure>
+                    <figure class="card">
+                        <button type="button" class="card-preview" aria-label="View Quiz 4">
+                            <img src="images/quiz4.png" alt="Quiz 4" loading="lazy">
+                            <span>Click to view</span>
+                        </button>
+                        <figcaption>Quiz 4</figcaption>
+                        <a class="download-button" href="images/quiz4.png" download>Download</a>
+                    </figure>
+                    <figure class="card">
+                        <button type="button" class="card-preview" aria-label="View Quiz 5">
+                            <img src="images/quiz5.png" alt="Quiz 5" loading="lazy">
+                            <span>Click to view</span>
+                        </button>
+                        <figcaption>Quiz 5</figcaption>
+                        <a class="download-button" href="images/quiz5.png" download>Download</a>
+                    </figure>
+                    <figure class="card">
+                        <button type="button" class="card-preview" aria-label="View Long Quiz">
+                            <img src="images/long-quiz.png" alt="Long Quiz" loading="lazy">
+                            <span>Click to view</span>
+                        </button>
+                        <figcaption>Long Quiz</figcaption>
+                        <a class="download-button" href="images/long-quiz.png" download>Download</a>
+                    </figure>
+                    <figure class="card">
+                        <button type="button" class="card-preview" aria-label="View Test">
+                            <img src="images/test.png" alt="Test" loading="lazy">
+                            <span>Click to view</span>
+                        </button>
+                        <figcaption>Midterm Test</figcaption>
+                        <a class="download-button" href="images/test.png" download>Download</a>
+                    </figure>
                     </div>
                 </div>
+
+                <dialog class="viewer" aria-labelledby="viewer-title">
+                    <h2 id="viewer-title"></h2>
+                    <img id="viewer-image" src="" alt="">
+                    <div class="viewer-actions">
+                        <a class="download-button" id="viewer-download" href="" download>Download</a>
+                        <button type="button" class="close-button">Close</button>
+                    </div>
+                </dialog>
             </section>
 
             <footer>
@@ -153,6 +216,29 @@
                 } else {
                     header.classList.remove("scrolled");
                 }
+            });
+            const viewer = document.querySelector(".viewer");
+
+            document.querySelectorAll(".card").forEach(function(card) {
+                card.querySelector(".card-preview").addEventListener("click", function() {
+                    const image = card.querySelector("img");
+                    const label = card.querySelector("figcaption").textContent;
+
+                    document.getElementById("viewer-title").textContent = label;
+                    document.getElementById("viewer-image").src = image.getAttribute("src");
+                    document.getElementById("viewer-image").alt = label;
+                    document.getElementById("viewer-download").href = image.getAttribute("src");
+                    viewer.showModal();
+                });
+            });
+
+            viewer.querySelector(".close-button").addEventListener("click", function() {
+                viewer.close();
+            });
+
+            // Clicking the dark area outside the pop-up also closes it
+            viewer.addEventListener("click", function(event) {
+                if (event.target === viewer) viewer.close();
             });
         </script>
     </body>
