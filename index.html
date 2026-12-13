@@ -173,8 +173,8 @@
                         <a class="download-button" href="images/long-quiz.png" download>Download</a>
                     </figure>
                     <figure class="card">
-                        <button type="button" class="card-preview" aria-label="View Test">
-                            <img src="images/test.png" alt="Test" loading="lazy">
+                        <button type="button" class="card-preview" aria-label="View Midterm Test">
+                            <img src="images/test.png" alt="Midterm Test" loading="lazy">
                             <span>Click to view</span>
                         </button>
                         <figcaption>Midterm Test</figcaption>
@@ -185,7 +185,11 @@
 
                 <dialog class="viewer" aria-labelledby="viewer-title">
                     <h2 id="viewer-title"></h2>
-                    <img id="viewer-image" src="" alt="">
+                    <div class="viewer-stage">
+                        <button type="button" class="arrow-button" id="previous-button" aria-label="Previous image">&#10094;</button>
+                        <img id="viewer-image" src="" alt="">
+                        <button type="button" class="arrow-button" id="next-button" aria-label="Next image">&#10095;</button>
+                    </div>
                     <div class="viewer-actions">
                         <a class="download-button" id="viewer-download" href="" download>Download</a>
                         <button type="button" class="close-button">Close</button>
@@ -219,17 +223,41 @@
             });
             const viewer = document.querySelector(".viewer");
 
-            document.querySelectorAll(".card").forEach(function(card) {
-                card.querySelector(".card-preview").addEventListener("click", function() {
-                    const image = card.querySelector("img");
-                    const label = card.querySelector("figcaption").textContent;
+            const cards = document.querySelectorAll(".card");
+            let current = 0;
 
-                    document.getElementById("viewer-title").textContent = label;
-                    document.getElementById("viewer-image").src = image.getAttribute("src");
-                    document.getElementById("viewer-image").alt = label;
-                    document.getElementById("viewer-download").href = image.getAttribute("src");
+            function showImage(index) {
+                // Wraps around: after the last image comes the first
+                current = (index + cards.length) % cards.length;
+
+                const image = cards[current].querySelector("img");
+                const label = cards[current].querySelector("figcaption").textContent;
+
+                document.getElementById("viewer-title").textContent = label;
+                document.getElementById("viewer-image").src = image.getAttribute("src");
+                document.getElementById("viewer-image").alt = label;
+                document.getElementById("viewer-download").href = image.getAttribute("src");
+            }
+
+            cards.forEach(function(card, index) {
+                card.querySelector(".card-preview").addEventListener("click", function() {
+                    showImage(index);
                     viewer.showModal();
                 });
+            });
+
+            document.getElementById("previous-button").addEventListener("click", function() {
+                showImage(current - 1);
+            });
+
+            document.getElementById("next-button").addEventListener("click", function() {
+                showImage(current + 1);
+            });
+
+            // Left and right keyboard arrows work too
+            viewer.addEventListener("keydown", function(event) {
+                if (event.key === "ArrowLeft") showImage(current - 1);
+                if (event.key === "ArrowRight") showImage(current + 1);
             });
 
             viewer.querySelector(".close-button").addEventListener("click", function() {
