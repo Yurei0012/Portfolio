@@ -416,10 +416,33 @@ header.scrolled {
     margin: 0 0 16px;
 }
 
-.viewer img {
-    max-width: 100%;
-    max-height: 65dvh;
+.viewer-stage {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Fixed height keeps the arrows in place between images */
+.viewer-stage img {
+    flex: 1;
+    min-width: 0;
+    height: 65dvh;
     object-fit: contain;
+}
+
+.arrow-button {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 2px solid #C04C2E;
+    border-radius: 50%;
+    background: transparent;
+    color: #F5F5F5;
+    cursor: pointer;
+}
+
+.arrow-button:hover {
+    background-color: #C04C2E;
 }
 
 .viewer-actions {
