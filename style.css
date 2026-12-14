@@ -322,6 +322,27 @@ header.scrolled {
     gap: 40px;
 }
 
+.projects-title {
+    margin: 70px 0 24px;
+    font-size: 36px;
+}
+
+.project-card {
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px;
+    background-color: #151514;
+    border: 1px solid #242424;
+    border-radius: 10px;
+}
+
+.project-card h3,
+.project-card p {
+    margin: 0;
+}
+
 .card {
     margin: 0;
     display: flex;
